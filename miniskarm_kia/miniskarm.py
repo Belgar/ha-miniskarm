@@ -208,7 +208,7 @@ def render(states):
     card(12, 82, W - 12, 176)
     d.text((26, 92), "SPOTPRIS NU", font=font(14), fill=MUTED)
     if spot_ore is not None:
-        d.text((26, 110), f"{spot_ore:.0f} öre", font=font(38), fill=ORANGE)
+        d.text((26, 112), f"{spot_ore:.0f} öre", font=font(34 if spot_ore >= 100 else 38), fill=ORANGE)
     if cheapest:
         right_text(W - 26, 100, "billigast", font(15, False), MUTED)
         right_text(W - 26, 120, f"{cheapest[0].strftime('%H:%M')} · {cheapest[1]:.0f} öre",
@@ -231,16 +231,16 @@ def render(states):
     right_text(W - 26, 196, "inkopplad" if cable else "ej inkopplad", font(15, False),
                TEXT if cable else ORANGE)
     soc_text = f"{soc:.0f} %" if soc is not None else "– %"
-    d.text((26, 220), soc_text, font=font(48), fill=(110, 255, 170))
+    d.text((26, 222), soc_text, font=font(44), fill=(110, 255, 170))
     if power_w > 100:
-        right_text(W - 26, 232, f"laddar {power_w / 1000:.1f} kW".replace(".", ","),
-                   font(18, False), TEXT)
+        right_text(W - 26, 240, f"laddar {power_w / 1000:.1f} kW".replace(".", ","),
+                   font(17, False), TEXT)
     elif waiting:
-        right_text(W - 26, 232, "väntar till imorgon", font(16, False), BLUE)
+        right_text(W - 26, 242, "väntar till imorgon", font(15, False), BLUE)
     elif manual:
-        right_text(W - 26, 232, "manuell laddning", font(16, False), TEXT)
+        right_text(W - 26, 242, "manuell laddning", font(15, False), TEXT)
     elif cable and status == "SuspendedEVSE":
-        right_text(W - 26, 232, "väntar på billig kvart", font(15, False), MUTED)
+        right_text(W - 26, 242, "väntar på billig kvart", font(14, False), MUTED)
     # Stapelmätare
     d.rounded_rectangle([26, 284, W - 26, 300], 8, fill=(16, 48, 38))
     if soc is not None:
