@@ -1,0 +1,22 @@
+name: Miniskärm Kia/HA
+version: "1.0.5"
+slug: miniskarm_kia
+description: Kia- och elstatus på Turing Smart Screen 3,5" (rev A, 320x480) via USB
+arch:
+  - aarch64
+  - amd64
+startup: application
+boot: auto
+init: false
+homeassistant_api: true
+uart: true
+devices:
+  - /dev/ttyACM0
+options:
+  brightness: 40
+  update_seconds: 60
+  bjorkloven_text: "Nästa match + tabell"
+schema:
+  brightness: int(5,80)
+  update_seconds: int(15,600)
+  bjorkloven_text: str
