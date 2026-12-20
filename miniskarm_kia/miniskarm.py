@@ -46,6 +46,8 @@ ENTITIES = [
     "sensor.kia_km_till_service",
     "sensor.temperatur_garage_temperature",
     "sensor.temperatur_kok_temperature",
+    "sensor.utetemperatur_vid_groventre_temperature",
+    "sensor.forrad_temp_temperature",
     "sensor.pannrum_nibe_energy_log_el_current_power_consumption_32486",
     "sensor.nordpool_kwh_se2_sek_3_10_025",
 ]
@@ -269,10 +271,15 @@ def render(states):
         d.text((26, 450), f"Service om {service_km:.0f} km – boka tid!",
                font=font(15, False), fill=TEXT)
     else:
-        card(12, 424, W - 12, 468, fill=(20, 34, 14), edge=(74, 96, 30))
-        d.text((26, 432), "BJÖRKLÖVEN", font=font(14), fill=(250, 204, 21))
-        d.text((26, 450), os.environ.get("BJORKLOVEN_TEXT", "Nästa match + tabell"),
-               font=font(15, False), fill=TEXT)
+        ute = num(states, "sensor.utetemperatur_vid_groventre_temperature")
+        forrad = num(states, "sensor.forrad_temp_temperature")
+        card(12, 424, W - 12, 468)
+        d.text((26, 432), "UTE GROVENTRÉ", font=font(13), fill=MUTED)
+        d.text((26, 448), f"{ute:.1f}°".replace(".", ",") if ute is not None else "–",
+               font=font(20), fill=TEXT)
+        right_text(W - 26, 432, "FÖRRÅD", font(13), MUTED)
+        right_text(W - 26, 448, f"{forrad:.1f}°".replace(".", ",") if forrad is not None else "–",
+                   font(20), TEXT)
     return img
 
 
@@ -291,6 +298,8 @@ EXAMPLE = {
     "sensor.kia_km_till_service": "7174",
     "sensor.temperatur_garage_temperature": "4.2",
     "sensor.temperatur_kok_temperature": "21.5",
+    "sensor.utetemperatur_vid_groventre_temperature": "0.8",
+    "sensor.forrad_temp_temperature": "11.6",
     "sensor.pannrum_nibe_energy_log_el_current_power_consumption_32486": "1.9",
     "sensor.nordpool_kwh_se2_sek_3_10_025": {"state": "0.41", "attributes": {"raw_today": [
         {"start": (datetime.now().astimezone().replace(second=0, microsecond=0)
