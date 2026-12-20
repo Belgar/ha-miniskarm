@@ -47,7 +47,7 @@ ENTITIES = [
     "sensor.temperatur_garage_temperature",
     "sensor.temperatur_kok_temperature",
     "sensor.utetemperatur_vid_groventre_temperature",
-    "sensor.forrad_temp_temperature",
+    "sensor.forrad_frys_ute_temperature",
     "sensor.pannrum_nibe_energy_log_el_current_power_consumption_32486",
     "sensor.nordpool_kwh_se2_sek_3_10_025",
 ]
@@ -272,7 +272,7 @@ def render(states):
                font=font(15, False), fill=TEXT)
     else:
         ute = num(states, "sensor.utetemperatur_vid_groventre_temperature")
-        forrad = num(states, "sensor.forrad_temp_temperature")
+        forrad = num(states, "sensor.forrad_frys_ute_temperature")
         card(12, 424, W - 12, 468)
         d.text((26, 432), "UTE GROVENTRÉ", font=font(13), fill=MUTED)
         d.text((26, 448), f"{ute:.1f}°".replace(".", ",") if ute is not None else "–",
@@ -299,7 +299,7 @@ EXAMPLE = {
     "sensor.temperatur_garage_temperature": "4.2",
     "sensor.temperatur_kok_temperature": "21.5",
     "sensor.utetemperatur_vid_groventre_temperature": "0.8",
-    "sensor.forrad_temp_temperature": "11.6",
+    "sensor.forrad_frys_ute_temperature": "11.6",
     "sensor.pannrum_nibe_energy_log_el_current_power_consumption_32486": "1.9",
     "sensor.nordpool_kwh_se2_sek_3_10_025": {"state": "0.41", "attributes": {"raw_today": [
         {"start": (datetime.now().astimezone().replace(second=0, microsecond=0)

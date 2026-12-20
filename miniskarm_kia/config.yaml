@@ -1,5 +1,5 @@
 name: Miniskärm Kia/HA
-version: "1.0.6"
+version: "1.0.7"
 slug: miniskarm_kia
 description: Kia- och elstatus på Turing Smart Screen 3,5" (rev A, 320x480) via USB
 arch:
